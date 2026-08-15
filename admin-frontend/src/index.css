@@ -1,0 +1,59 @@
+@import url("https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Tajawal", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Inter", "Segoe UI", system-ui, sans-serif;
+
+  /* Deliberately distinct from the customer app's indigo theme, so an
+     operator can never mistake which portal a screenshot/tab belongs to. */
+  --color-fb-black: #07060a;
+  --color-fb-surface: #110d0a;
+  --color-fb-surface-2: #191410;
+  --color-fb-border: rgba(255, 255, 255, 0.08);
+
+  --color-fb-emerald: #10b981;
+  --color-fb-orange: #f97316;
+  --color-fb-orange-dark: #c2410c;
+  --color-fb-red: #ef4444;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(249, 115, 22, 0.1), transparent),
+    var(--color-fb-black);
+  color: #e5e7eb;
+  font-feature-settings: "tnum" 1;
+}
+
+::selection {
+  background-color: var(--color-fb-orange);
+  color: #1a0d02;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-fb-black);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-fb-border);
+  border-radius: 9999px;
+}

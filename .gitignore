@@ -1,0 +1,15 @@
+# Editor/OS junk at the repo root (each app also has its own .gitignore for
+# node_modules, dist, .venv, storage, .env, etc.)
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea
+
+# Devin CLI tooling (skills/extensions), not project source — has its own
+# nested .git repo which must not be embedded in this one.
+.devin/
+
+# Local test fixtures/artifacts from manual testing — includes a real
+# captured JWT and admin bootstrap credentials, must never be committed.
+test_assets/

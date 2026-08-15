@@ -1,0 +1,66 @@
+@import url("https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Tajawal", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Inter", "Segoe UI", system-ui, sans-serif;
+
+  /* Deep, slightly blue-black base instead of flat #000 — reads as premium,
+     avoids OLED smear, and gives the accent colors room to glow. */
+  --color-fb-black: #05070c;
+  --color-fb-surface: #0d111a;
+  --color-fb-surface-2: #131826;
+  --color-fb-border: rgba(255, 255, 255, 0.08);
+
+  /* Semantic accents: indigo is the primary interactive/CTA color,
+     emerald means "active / success" (Pro status), orange is reserved for
+     secondary highlights (kept for brand continuity), red is destructive. */
+  --color-fb-indigo: #6366f1;
+  --color-fb-indigo-dark: #4338ca;
+  --color-fb-emerald: #10b981;
+  --color-fb-emerald-dark: #047857;
+  --color-fb-orange: #f97316;
+  --color-fb-orange-dark: #c2410c;
+  --color-fb-red: #ef4444;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(99, 102, 241, 0.12), transparent),
+    var(--color-fb-black);
+  color: #e5e7eb;
+  font-feature-settings: "tnum" 1;
+}
+
+::selection {
+  background-color: var(--color-fb-indigo);
+  color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Thin, dark scrollbar to match the SaaS theme */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-fb-black);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-fb-border);
+  border-radius: 9999px;
+}
